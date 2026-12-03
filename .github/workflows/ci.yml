@@ -29,7 +29,7 @@ jobs:
         with:
           fetch-depth: 0 # full history for the betterleaks scan
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31.11.5
+      - uses: cachix/install-nix-action@v32.1.0
       - name: pre-commit (all files)
         run: nix develop $NIX_PRIVATE --command pre-commit run --all-files --show-diff-on-failure
       - name: betterleaks (full git history)
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31.11.5
+      - uses: cachix/install-nix-action@v32.1.0
       # Evaluation only (no build, no macOS runner needed): catches Nix errors,
       # missing options and disallowed unfree packages.
       - name: evaluate m5pro
